@@ -1,0 +1,34 @@
+targets, factors
+HIF1, HIF1
+SS_b1, SS_b1 
+SS_b2, SS_b2
+WNT7a, WNT7a
+NE_b1, NE_b1
+NE_b2, NE_b2
+Gs, PGI2 | ((!AC) & (NE_b1 | NE_b2))
+AC, Gs & !(Gi_b1 | Gi_b2)
+PGI2, Gq & (!ONOO)
+TIE2, SS_b1
+JPs, (Ca_b1 | Ca_b2) & ((RAC1 & AC & WNT7a) | (!(SRC_b1 | SRC_b2) & (RAC1 | AC | WNT7a)))
+RAC1, (AC & WNT7a & SS_b1) | (!RHOA & (AC | WNT7a | SS_b1))
+S1P_b1, (!SRC_b2) & ETS
+S1P_b2, SRC_b2 & ETS
+Gi_b1, !(S1P_b2 & NE_b2) & !(AC & ((S1P_b2 & NE_b1) | (S1P_b1 & NE_b2))) & (AC | NE_b1 | NE_b2 | S1P_b1 | S1P_b2)
+Gi_b2, (S1P_b2 & NE_b2) | (AC & ((S1P_b2 & NE_b1) | (S1P_b1 & NE_b2)))
+NO_b1, (Ca_b2 | Ca_b1) & !(SRC_b2) & (Gi_b1 | VEGFA_b1 | TIE2 | AC)
+NO_b2, (Ca_b2 | Ca_b1) & !(SRC_b2) & (Gi_b2 | VEGFA_b2) 
+Ca_b1, (SS_b2 & NO_b2) | (SS_b1 & (!Gq | NO_b1 | NO_b2)) | (!SS_b2 & !SS_b1 & !NO_b2 & Gq)
+Ca_b2, (SS_b2 & (!NO_b2)) | (SS_b1 & Gq & (!NO_b1) & (!NO_b2))
+VEGFA_b1, (SS_b1 & !(SRC_b2 & HIF1)) | (!SS_b2 & !SS_b1 & SRC_b2)
+VEGFA_b2, SS_b2 | (SS_b1 & SRC_b2 & HIF1)
+Gq, SS_b2 | S1P_b2 | NE_b2 | ANGII | TXA2
+ANGII, Gq | ETS
+G12, ANGII | TXA2 | S1P_b2
+TXA2, Gq & ONOO
+ONOO, NO_b2 & Superoxide
+ETS, VEGFA_b2 | Gq
+Superoxide, VEGFA_b2 | Gq | (Ca_b2 & HIF1)
+SRC_b1, (VEGFA_b2 & Gi_b2 & (TIE2 | PGI2)) | (!(VEGFA_b2 & Gi_b2) & (VEGFA_b2 | Gi_b2) & !(TIE2 | PGI2))
+SRC_b2, VEGFA_b2 & Gi_b2 & (!TIE2) & (!PGI2)
+RHOA, (G12 & SRC_b2) | (G12 & SRC_b1 & (!RAC1 | !AC | !WNT7a))
+MLC, (Ca_b2 & RHOA) | ((Ca_b2 | RHOA) & !NO_b1 & !NO_b2)
