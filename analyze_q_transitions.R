@@ -81,10 +81,52 @@ if(sqts['bf'] == 0 & sqts['ef'] == 0 & sqts['os'] == 1 & sqts['gd'] == 1){
   print(sqts)
 }
 
-# quiescent ECs affected by traumatic shock absence of flow
+# quiescent ECs affected by traumatic shock
+quiescent_tsnh <- data.frame(matrix(ncol = 8, nrow = 0))
+
+for(p in quiescent){
+  # Get the states for the first quiescent attractor
+  qatr1 <- getAttractorSequence(attr_info, p)
+  # Add a high level of catecholamines
+  qatr1["NE_b2"] <- 1
+  # Add disturbed flow
+  qatr1["SS_b1"] <- 0
+  qatr1["SS_b2"] <- 1
+  # No hypoxia
+  qatr1["HIF1"] <- 0
+  startstate <- unlist(qatr1[1, ])
+  attr_qatr1 <- getAttractors(
+    shine,
+    type = "synchronous",
+    method = "chosen",
+    startStates = list(startstate)
+  )
+  atri <- getAttractorSequence(attr_qatr1, 1)
+  tsi <- sorting_hat(atri)
+  obs <- c(
+    "i" = p,
+    "jps" = tsi$jps,
+    "bf" = tsi$bf, 
+    "os" = tsi$os, 
+    "gd" = tsi$gd, 
+    "ef" = tsi$ef,
+    "pef" = tsi$pef
+  )
+  quiescent_tsnh <- rbind(quiescent_tsnh, obs)
+}
+colnames(quiescent_tsnh) <- fields
+
+print("1a) The effect of high catecholamines and disrupted flow without hypoxia:")
+sqts <- colSums(quiescent_tsnh)/nrow(quiescent_tsnh)
+print(sqts)
+if(sqts['bf'] == 0 & sqts['ef'] == 0 & sqts['os'] == 1 & sqts['gd'] == 1){
+  print("Is oxidative stress, glycocalyx damage, edema, and insufficient vasodilator production.")
+}else{
+  print(sqts)
+}
+
+# quiescent ECs affected by traumatic shock, absence of flow
 quiescent_nf <- data.frame(matrix(ncol = 8, nrow = 0))
-
-
 for(p in quiescent){
   # Get the states for the first quiescent attractor
   qatr1 <- getAttractorSequence(attr_info, p)
